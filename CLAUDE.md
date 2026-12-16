@@ -167,6 +167,10 @@ CLAUDE.md        # 이 파일
 ## Commercial 프로젝트 (2026-12-17 교체)
 - 예시 Project 01~06 → 실제 작업 5개로 교체 (원본: 외장하드 Extreme Pro, 각 폴더 '클로드용…')
   - Project 01 - Fond Coffee (28장) / 02 - Note Coffee House (36장, 중복 _DSC6698-3 제외) / 03 - SiOrêve (초전카페, 17장) / 04 - Dongyang Katsu (마산 동양카츠, 32장) / 05 - Material Studio (메테리얼스튜디오 66장 중 겹치는 구도 빼고 30장 선별)
+- **2026-12-17 2차 추가 (외장하드 One Touch, '클로드' 폴더들)**: Project 06~29 — DA Dosan, Hwadain, 1779(경주), Nothing Written, Misa540 Rock Bowling Club, Elder Franc Jinju/Busan/Jinju Insa(체인 연속), odiD(오디드펜션), Hutto(칠암 후토), Rainbow Pension Espresso(3장만 — 안쪽 클로드/클로드 8장은 호텔상상과 동일 파일이라 제외), Parc, Junjo Brewery(메인.jpg 대표), Motte Coffee, ARC, Shining Shore, Nats Coffee, Anoc, Innerwave Coffee, Miso Kitchen/Miso Kitchen Daegu(체인 연속), Cheongryang, Kametori, SNPE
+  - Personal에 'Supungseok Museum, KR'(수풍석뮤지엄 17장) 추가
+  - 미처리: 남해 쏠비치(클로드남해리조트 폴더 비어 있음 — 대표사진은 'sol beach' 간판 사진으로 요청됨), 칭코·noircoffee('클로드' 폴더 없음)
+  - 업로드는 연결된 맥(device_bash)에서 리사이즈+ImageKit 업로드를 150초 단위로 나눠 실행 (백그라운드 프로세스는 호출 종료 시 죽음)
 - 이름 규칙: "Project NN - 영문 가게명" (지역명 제외, 간판 표기 따름)
 - 업로드: 긴 변 3000px·q88로 리사이즈 → ImageKit `/commercial` 폴더 (서명은 /api/imagekit-auth). 사진 순서는 원본 폴더 순서
 - **상세 뷰 세로 스크롤로 변경 (2026-12-17)**: 프로젝트 클릭 시 가로 스크롤 → PC·모바일 모두 세로 스크롤. `.project-scroll` flex-column + overflow-y:auto, PC 최대폭 1200px·세로사진 max-height calc(100vh-200px), 모바일 폭 100%. 로딩 전 `.pending` 3:2 회색 자리표시. 휠은 기본 세로 스크롤(가로 변환 제거), ↑↓/←→/PageUp/Down/스페이스로 이동, 카운터는 scrollTop 기준
