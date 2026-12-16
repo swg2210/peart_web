@@ -97,6 +97,7 @@ CLAUDE.md        # 이 파일
 - index.html `#about-overlay` + `#about-content` + 셔터 블레이드 인트로 (`.shutter-blade.top/.bottom`, `closing` 클래스로 애니메이션)
 - 처음엔 셔터 인트로 버전 → 담백한 텍스트 버전 → 최종: 셔터 인트로 + 한/영 텍스트 + 타이포그래피 개선
 - 한국어/영어 bilingual 텍스트
+- 2026-12-17: 사진 인트로(about-profile.jpeg + 셔터) 제거 → 텍스트 바로 표시. 검은 Contact(인스타) 버튼 제거 → 하단에 `contact / peartstudio@naver.com / 01094614699` 텍스트(메일·전화 링크)
 
 ### 카테고리/서브카테고리 On/Off 토글
 - data.json 카테고리/서브에 `visible: false` 필드 (없으면 기본 true)
