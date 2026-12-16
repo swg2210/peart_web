@@ -162,6 +162,13 @@ CLAUDE.md        # 이 파일
 - 기존 2초 → 0.7초로 단축 (commit 04589f7)
 - 너무 길어서 사진으로 넘어가는 리듬이 느린 문제 해결
 
+## Commercial 프로젝트 (2026-12-17 교체)
+- 예시 Project 01~06 → 실제 작업 5개로 교체 (원본: 외장하드 Extreme Pro, 각 폴더 '클로드용…')
+  - Project 01 - Fond Coffee (28장) / 02 - Note Coffee House (36장, 중복 _DSC6698-3 제외) / 03 - SiOrêve (초전카페, 17장) / 04 - Dongyang Katsu (마산 동양카츠, 32장) / 05 - Material Studio (메테리얼스튜디오 66장 중 겹치는 구도 빼고 30장 선별)
+- 이름 규칙: "Project NN - 영문 가게명" (지역명 제외, 간판 표기 따름)
+- 업로드: 긴 변 3000px·q88로 리사이즈 → ImageKit `/commercial` 폴더 (서명은 /api/imagekit-auth). 사진 순서는 원본 폴더 순서
+- 이 작업 환경에서 ImageKit 업로드하려면 claude.ai 설정 > 기능 > 허용된 웹사이트에 `*.imagekit.io`, `pro-five-lovat.vercel.app` 필요 (추가 완료)
+
 ## 임시 숨김 (Temporarily Hidden)
 - **Wedding 카테고리** — 2026-12-17 사용자 요청으로 숨김. 사진/데이터는 그대로 보존.
   - 방법: data.json `categories[id="wedding"]`에 `"visible": false`
