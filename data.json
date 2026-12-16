@@ -269,6 +269,18 @@
   ],
   "categories": [
     {
+      "id": "about",
+      "label": "About",
+      "subcategories": [
+        {
+          "id": "about",
+          "name": "About",
+          "type": "about",
+          "visible": true
+        }
+      ]
+    },
+    {
       "id": "personal",
       "label": "Personal",
       "subcategories": [
@@ -704,18 +716,6 @@
               ]
             }
           ],
-          "visible": true
-        }
-      ]
-    },
-    {
-      "id": "about",
-      "label": "About",
-      "subcategories": [
-        {
-          "id": "about",
-          "name": "About",
-          "type": "about",
           "visible": true
         }
       ]
