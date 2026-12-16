@@ -167,6 +167,7 @@ CLAUDE.md        # 이 파일
   - Project 01 - Fond Coffee (28장) / 02 - Note Coffee House (36장, 중복 _DSC6698-3 제외) / 03 - SiOrêve (초전카페, 17장) / 04 - Dongyang Katsu (마산 동양카츠, 32장) / 05 - Material Studio (메테리얼스튜디오 66장 중 겹치는 구도 빼고 30장 선별)
 - 이름 규칙: "Project NN - 영문 가게명" (지역명 제외, 간판 표기 따름)
 - 업로드: 긴 변 3000px·q88로 리사이즈 → ImageKit `/commercial` 폴더 (서명은 /api/imagekit-auth). 사진 순서는 원본 폴더 순서
+- **상세 뷰 세로 스크롤로 변경 (2026-12-17)**: 프로젝트 클릭 시 가로 스크롤 → PC·모바일 모두 세로 스크롤. `.project-scroll` flex-column + overflow-y:auto, PC 최대폭 1200px·세로사진 max-height calc(100vh-200px), 모바일 폭 100%. 로딩 전 `.pending` 3:2 회색 자리표시. 휠은 기본 세로 스크롤(가로 변환 제거), ↑↓/←→/PageUp/Down/스페이스로 이동, 카운터는 scrollTop 기준
 - 이 작업 환경에서 ImageKit 업로드하려면 claude.ai 설정 > 기능 > 허용된 웹사이트에 `*.imagekit.io`, `pro-five-lovat.vercel.app` 필요 (추가 완료)
 
 ## 임시 숨김 (Temporarily Hidden)
@@ -219,7 +220,7 @@ CLAUDE.md        # 이 파일
 3. **nav isGridCat 분기**: 상위 카테고리 클릭 시 type별로 바로 뷰를 여는 게 아니라, 항상 서브리스트 표시 후 첫 번째 서브의 type에 따라 분기
 4. **bindSubLinks 호출 타이밍**: 서브리스트 렌더 후 반드시 bindSubLinks 호출해야 클릭 이벤트 바인딩됨
 5. **lazy loading과 enterPhotoMode**: 카테고리 진입 시 해당 사진 전체 src 즉시 세팅 (async/await 방식은 setTimeout 콜백에서 동작 안 함)
-6. **가로 스크롤은 네이티브로**: JS로 deltaY→scrollLeft 강제 변환하면 부자연스러움 → overflow-x: auto 사용. 단, 마우스 휠(상하→가로)은 deltaY > deltaX 조건으로 JS 변환 필요
+6. **가로 스크롤은 네이티브로** (프로젝트 상세는 2026-12-17부터 세로 스크롤): JS로 deltaY→scrollLeft 강제 변환하면 부자연스러움 → overflow-x: auto 사용. 단, 마우스 휠(상하→가로)은 deltaY > deltaX 조건으로 JS 변환 필요
 7. **sub-list 가로/세로**: Commercial(grid/split 타입 포함)은 .horizontal 클래스로 가로 배치, Personal은 세로 유지
 8. **CSS display:none → transition 불가**: fade 효과 필요 시 opacity + pointer-events로 처리
 9. **뷰 전환 시 다른 뷰 닫기**: 새 뷰 열 때 반드시 다른 모든 뷰 닫아야 함

@@ -338,7 +338,7 @@
       .grid-item-name { font-size:13px; }
     }
 
-    /* ── PROJECT DETAIL VIEW (Interior 프로젝트 가로 스크롤) ── */
+    /* ── PROJECT DETAIL VIEW (프로젝트 상세: 세로 스크롤, PC·모바일 공통) ── */
     #project-detail {
       display: none;
       position: fixed;
@@ -348,21 +348,26 @@
       overflow: hidden;
     }
 
-    #project-detail.open { display: flex; align-items: center; }
+    #project-detail.open { display: block; }
 
     .project-scroll {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 28px;
       width: 100%;
-      height: 70vh;
-      padding: 0 36px;
-      overflow-x: auto;
-      overflow-y: hidden;
+      height: 100%;
+      padding: 122px 36px 110px;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
 
-    .project-photo-button { display:block; flex:0 0 auto; height:100%; padding:0; border:0; background:transparent; cursor:zoom-in; }
+    .project-photo-button { display:block; flex:0 0 auto; max-width:min(1200px,100%); padding:0; border:0; background:transparent; cursor:zoom-in; }
+    .project-photo-button.pending { width:min(1200px,100%); aspect-ratio:3/2; background:#f4f4f4; }
+    .project-photo-button.pending img { width:100%; height:100%; opacity:0; }
     .project-photo-button:focus-visible { outline:2px solid #555; outline-offset:4px; }
     #project-lightbox { border:0; background:#191918; color:white; width:100vw; max-width:none; height:100dvh; max-height:none; padding:64px 24px 24px; }
     #project-lightbox::backdrop { background:#191918; }
@@ -378,10 +383,13 @@
     .project-scroll::-webkit-scrollbar { display: none; }
 
     .project-scroll img {
-      height: 100%;
+      display: block;
       width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: calc(100vh - 200px);
       object-fit: contain;
-      flex-shrink: 0;
+      transition: opacity .3s ease;
     }
 
     #project-detail-info {
@@ -401,7 +409,9 @@
     }
 
     @media (max-width: 768px) {
-      .project-scroll { height: 50vh; padding: 0 20px; gap: 10px; }
+      .project-scroll { padding: 110px 20px 80px; gap: 12px; }
+      .project-photo-button { width: 100%; }
+      .project-scroll img { width: 100%; max-height: none; }
       #project-detail-info { bottom: 20px; left: 20px; }
     }
 
@@ -1336,7 +1346,7 @@
         }
       }, {passive:false});
       projectLightbox.addEventListener('close', () => {
-        if (projectDetailMode) lightboxPhotos[lightboxIndex]?.closest('button')?.scrollIntoView({block:'nearest',inline:'center'});
+        if (projectDetailMode) lightboxPhotos[lightboxIndex]?.closest('button')?.scrollIntoView({block:'center'});
         lightboxPhotos = []; swipeStart = null;
       });
       projectScroll.addEventListener('click', event => {
@@ -1433,10 +1443,15 @@
           button.type = 'button'; button.className = 'project-photo-button';
           button.setAttribute('aria-label', `사진 ${index + 1} 전체 화면으로 보기`);
           const img = document.createElement('img');
-          img.src = optimizeImg(src); img.alt = `${project.name} · 사진 ${index + 1}`; img.loading = 'lazy';
+          img.alt = `${project.name} · 사진 ${index + 1}`; img.loading = index < 2 ? 'eager' : 'lazy'; img.decoding = 'async';
+          button.classList.add('pending');
+          const settle = () => button.classList.remove('pending');
+          img.addEventListener('load', settle, {once:true}); img.addEventListener('error', settle, {once:true});
+          img.src = optimizeImg(src);
           button.append(img); projectScroll.append(button);
         });
         projectDetail.classList.add('open');
+        projectScroll.scrollTop = 0;
         history.pushState({ view: 'projectDetail' }, '');
         // 기존 counter UI 활용
         bottomBar.style.display = '';
@@ -1444,12 +1459,12 @@
 
         // 스크롤 위치에 따라 counter 업데이트
         projectScroll._scrollHandler = () => {
-          const imgs = projectScroll.querySelectorAll('img');
-          const scrollCenter = projectScroll.scrollLeft + projectScroll.clientWidth / 2;
+          const items = projectScroll.querySelectorAll('.project-photo-button');
+          const scrollCenter = projectScroll.scrollTop + projectScroll.clientHeight / 2;
           let closest = 0;
           let minDist = Infinity;
-          imgs.forEach((img, i) => {
-            const center = img.offsetLeft + img.offsetWidth / 2;
+          items.forEach((item, i) => {
+            const center = item.offsetTop + item.offsetHeight / 2;
             const dist = Math.abs(center - scrollCenter);
             if (dist < minDist) { minDist = dist; closest = i; }
           });
@@ -1460,7 +1475,6 @@
         };
         projectScroll.addEventListener('scroll', projectScroll._scrollHandler, { passive: true });
 
-        // 마우스 휠 → 가로 스크롤은 window wheel 리스너에서 처리
       }
 
       function closeProjectDetail() {
@@ -1682,14 +1696,7 @@
 
       window.addEventListener('wheel', e => {
         if (projectLightbox.open) { e.preventDefault(); return; }
-        if (projectDetailMode) {
-          // 상하 스크롤 → 가로 스크롤 변환 (deltaX가 있으면 트랙패드 좌우 → 그대로)
-          if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-            e.preventDefault();
-            projectScroll.scrollLeft += e.deltaY;
-          }
-          return;
-        }
+        if (projectDetailMode) return; // 세로 스크롤은 브라우저 기본 동작 그대로
         if (gridViewMode || splitViewMode || aboutMode) return;
         e.preventDefault();
         if (galleryMode) return;
@@ -1700,8 +1707,9 @@
       window.addEventListener('keydown', e => {
         if (projectLightbox.open) return;
         if (projectDetailMode) {
-          if (e.key === 'ArrowRight') projectScroll.scrollLeft += 300;
-          if (e.key === 'ArrowLeft') projectScroll.scrollLeft -= 300;
+          const step = projectScroll.clientHeight * 0.8;
+          if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); projectScroll.scrollBy({top: step, behavior: 'smooth'}); }
+          if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); projectScroll.scrollBy({top: -step, behavior: 'smooth'}); }
           return;
         }
         if (gridViewMode || splitViewMode) return;
