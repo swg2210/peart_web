@@ -157,6 +157,12 @@ CLAUDE.md        # 이 파일
 - 기존 2초 → 0.7초로 단축 (commit 04589f7)
 - 너무 길어서 사진으로 넘어가는 리듬이 느린 문제 해결
 
+## 임시 숨김 (Temporarily Hidden)
+- **Wedding 카테고리** — 2026-12-17 사용자 요청으로 숨김. 사진/데이터는 그대로 보존.
+  - 방법: data.json `categories[id="wedding"]`에 `"visible": false`
+  - 다시 열기: 해당 줄 삭제(또는 `true`) 후 push, 또는 어드민 Wedding 카테고리 On/Off 토글 켜고 저장
+  - 사용자가 "웨딩 다시 열어줘"라고 하면 위 방법으로 복구
+
 ## Pending Work
 - [ ] **Resend 설정** — Vercel 대시보드에 `RESEND_API_KEY`, `NOTIFY_EMAIL` 환경변수 등록 (resend.com 가입 → API 키 발급)
 - [ ] **포스터 가격 확정** — 현재 임시 가격 (A4 ₩30,000 / A3 ₩50,000 / A2 ₩80,000), 작가님 확정 후 수정

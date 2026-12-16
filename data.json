@@ -577,6 +577,7 @@
     {
       "id": "wedding",
       "label": "Wedding",
+      "visible": false,
       "direct": true,
       "subcategories": [
         {
